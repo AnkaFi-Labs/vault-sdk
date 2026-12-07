@@ -1,9 +1,12 @@
-# Phoenix Vault IDL
+# AnkaFi Vault SDK
 
-Interface definition for the **Phoenix copy-trading vault program** on Solana: vaults where depositors put in money and a leader trades it on Phoenix Eternal perps. The rules are enforced on chain. The leader can only withdraw their own share and fee, depositors can exit pro-rata at any time (even with positions open), and no role can block withdrawals.
+Interface definition for the **[AnkaFi](https://ankafi.xyz) vault program** on Solana, built by AnkaFi Labs. In an AnkaFi vault, depositors put in money and a leader trades it on Phoenix Eternal perps. The rules are enforced on chain. The leader can only withdraw their own share and fee, depositors can exit pro-rata at any time (even with positions open), and no role can block withdrawals.
+
+> **Status:** this repository currently contains the IDL. Ready-made TypeScript and Rust clients are coming soon. Until then, you can generate a client from the IDL yourself (see [Generating a client](#generating-a-client)).
 
 | | |
 |---|---|
+| Website | [ankafi.xyz](https://ankafi.xyz) |
 | Program ID (mainnet) | `CPDYNvcbsMCvsaoqVMsEq1VafcHM2nF6NPqfpQzWmsT3` |
 | Framework | [Pinocchio](https://github.com/anza-xyz/pinocchio) 0.9 (no Anchor) |
 | IDL format | [Codama](https://github.com/codama-idl/codama) (`rootNode`, standard `codama` 1.x) |
@@ -17,7 +20,11 @@ idl/
   events.json          event log format (see "Events" below)
 generator/
   build-idl.mjs        source of the IDL (regenerate with `npm run build`)
+clients/js/            planned: TypeScript client (npm package)
+clients/rust/          planned: Rust client (crate)
 ```
+
+The IDL file and the program's internal name are `phoenix_vault` / `phoenixVault`. That name is part of the on-chain program's interface, so generated code uses it (for example `PHOENIX_VAULT_PROGRAM_ADDRESS`).
 
 The program is written with Pinocchio, so no framework generates an IDL from the code. `generator/build-idl.mjs` describes the interface by hand and builds `idl/phoenix_vault.json` from it. The build fails if any account layout's byte size differs from the program's.
 
