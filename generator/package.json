@@ -1,0 +1,11 @@
+{
+  "name": "phoenix-vault-idl-generator",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node build-idl.mjs"
+  },
+  "devDependencies": {
+    "codama": "^1.11.0"
+  }
+}

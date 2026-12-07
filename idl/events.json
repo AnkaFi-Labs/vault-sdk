@@ -1,0 +1,435 @@
+{
+  "program": "phoenix_vault",
+  "address": "CPDYNvcbsMCvsaoqVMsEq1VafcHM2nF6NPqfpQzWmsT3",
+  "encoding": {
+    "log": "sol_log_data, shown in transaction logs as `Program data: <b64> <b64> ...`",
+    "firstSegment": "2 bytes: [0xE5 marker, event tag]",
+    "fields": "one base64 segment per field, in the order listed; integers little-endian, pubkeys as 32 raw bytes",
+    "marker": 229,
+    "note": "Account state is the source of truth; events are history for indexers only."
+  },
+  "events": [
+    {
+      "tag": 1,
+      "name": "VaultCreated",
+      "fields": [
+        {
+          "name": "vault",
+          "type": "pubkey"
+        },
+        {
+          "name": "leader",
+          "type": "pubkey"
+        },
+        {
+          "name": "initialDeposit",
+          "type": "u64"
+        },
+        {
+          "name": "perfFeeBps",
+          "type": "u16"
+        }
+      ]
+    },
+    {
+      "tag": 2,
+      "name": "Deposited",
+      "fields": [
+        {
+          "name": "vault",
+          "type": "pubkey"
+        },
+        {
+          "name": "owner",
+          "type": "pubkey"
+        },
+        {
+          "name": "amount",
+          "type": "u64"
+        },
+        {
+          "name": "shares",
+          "type": "u128"
+        },
+        {
+          "name": "nav",
+          "type": "u64"
+        }
+      ]
+    },
+    {
+      "tag": 3,
+      "name": "WithdrawRequested",
+      "fields": [
+        {
+          "name": "vault",
+          "type": "pubkey"
+        },
+        {
+          "name": "owner",
+          "type": "pubkey"
+        },
+        {
+          "name": "nonce",
+          "type": "u64"
+        },
+        {
+          "name": "shares",
+          "type": "u128"
+        }
+      ]
+    },
+    {
+      "tag": 4,
+      "name": "WithdrawValued",
+      "fields": [
+        {
+          "name": "vault",
+          "type": "pubkey"
+        },
+        {
+          "name": "owner",
+          "type": "pubkey"
+        },
+        {
+          "name": "nonce",
+          "type": "u64"
+        },
+        {
+          "name": "shares",
+          "type": "u128"
+        },
+        {
+          "name": "payoutGross",
+          "type": "u64"
+        },
+        {
+          "name": "pathCost",
+          "type": "u64"
+        },
+        {
+          "name": "fee",
+          "type": "u64"
+        },
+        {
+          "name": "payout",
+          "type": "u64"
+        },
+        {
+          "name": "path",
+          "type": "u8",
+          "docs": "0 = Path A (no position touched), 1 = Path B (pro-rata reduction)"
+        },
+        {
+          "name": "nav",
+          "type": "u64"
+        }
+      ]
+    },
+    {
+      "tag": 5,
+      "name": "Claimed",
+      "fields": [
+        {
+          "name": "vault",
+          "type": "pubkey"
+        },
+        {
+          "name": "owner",
+          "type": "pubkey"
+        },
+        {
+          "name": "nonce",
+          "type": "u64",
+          "docs": "u64::MAX for claim_closed"
+        },
+        {
+          "name": "amount",
+          "type": "u64"
+        }
+      ]
+    },
+    {
+      "tag": 6,
+      "name": "LeaderOrder",
+      "fields": [
+        {
+          "name": "vault",
+          "type": "pubkey"
+        },
+        {
+          "name": "side",
+          "type": "u8",
+          "docs": "0 = bid, 1 = ask"
+        },
+        {
+          "name": "lots",
+          "type": "u64"
+        },
+        {
+          "name": "limitTicks",
+          "type": "u64"
+        },
+        {
+          "name": "filledLots",
+          "type": "u64"
+        },
+        {
+          "name": "leverageBps",
+          "type": "u64",
+          "docs": "after the fill"
+        },
+        {
+          "name": "assetId",
+          "type": "u32"
+        }
+      ]
+    },
+    {
+      "tag": 7,
+      "name": "ClosingStarted",
+      "fields": [
+        {
+          "name": "leader",
+          "type": "pubkey",
+          "docs": "note: the vault's LEADER key, not the vault address"
+        },
+        {
+          "name": "reason",
+          "type": "u8",
+          "docs": "closeReason enum"
+        }
+      ]
+    },
+    {
+      "tag": 8,
+      "name": "Closed",
+      "fields": [
+        {
+          "name": "vault",
+          "type": "pubkey"
+        },
+        {
+          "name": "finalNav",
+          "type": "u64"
+        },
+        {
+          "name": "priceNum",
+          "type": "u128"
+        },
+        {
+          "name": "priceDen",
+          "type": "u128"
+        }
+      ]
+    },
+    {
+      "tag": 9,
+      "name": "ParamsProposed",
+      "fields": [
+        {
+          "name": "vault",
+          "type": "pubkey"
+        },
+        {
+          "name": "kind",
+          "type": "u8",
+          "docs": "paramKind enum"
+        },
+        {
+          "name": "value",
+          "type": "u64"
+        },
+        {
+          "name": "eta",
+          "type": "i64",
+          "docs": "0 = applied immediately"
+        }
+      ]
+    },
+    {
+      "tag": 10,
+      "name": "ParamsApplied",
+      "fields": [
+        {
+          "name": "vault",
+          "type": "pubkey"
+        },
+        {
+          "name": "kind",
+          "type": "u8"
+        },
+        {
+          "name": "value",
+          "type": "u64"
+        }
+      ]
+    },
+    {
+      "tag": 11,
+      "name": "ReserveSynced",
+      "fields": [
+        {
+          "name": "vaultAuthority",
+          "type": "pubkey",
+          "docs": "note: the vault AUTHORITY PDA, not the vault address"
+        },
+        {
+          "name": "arrived",
+          "type": "u64"
+        },
+        {
+          "name": "bufferReserved",
+          "type": "u64"
+        },
+        {
+          "name": "cumFunded",
+          "type": "u128"
+        }
+      ]
+    },
+    {
+      "tag": 12,
+      "name": "PlatformUpdated",
+      "fields": [
+        {
+          "name": "admin",
+          "type": "pubkey"
+        }
+      ]
+    },
+    {
+      "tag": 13,
+      "name": "DepositsPaused",
+      "fields": [
+        {
+          "name": "vault",
+          "type": "pubkey"
+        },
+        {
+          "name": "paused",
+          "type": "u8"
+        },
+        {
+          "name": "by",
+          "type": "pubkey"
+        }
+      ]
+    },
+    {
+      "tag": 14,
+      "name": "LeaderFeeRequested",
+      "fields": [
+        {
+          "name": "vault",
+          "type": "pubkey"
+        },
+        {
+          "name": "leader",
+          "type": "pubkey"
+        },
+        {
+          "name": "nonce",
+          "type": "u64"
+        },
+        {
+          "name": "amount",
+          "type": "u64"
+        }
+      ]
+    },
+    {
+      "tag": 15,
+      "name": "ForcedReduction",
+      "fields": [
+        {
+          "name": "vault",
+          "type": "pubkey"
+        },
+        {
+          "name": "side",
+          "type": "u8"
+        },
+        {
+          "name": "lots",
+          "type": "u64"
+        },
+        {
+          "name": "limitTicks",
+          "type": "u64"
+        },
+        {
+          "name": "markTicks",
+          "type": "u64"
+        },
+        {
+          "name": "bandBps",
+          "type": "u16"
+        },
+        {
+          "name": "remainingLots",
+          "type": "i64",
+          "docs": "signed position left after the IOC"
+        },
+        {
+          "name": "assetId",
+          "type": "u32"
+        }
+      ]
+    },
+    {
+      "tag": 16,
+      "name": "PlatformFeeAccrued",
+      "fields": [
+        {
+          "name": "vault",
+          "type": "pubkey"
+        },
+        {
+          "name": "fee",
+          "type": "u64"
+        },
+        {
+          "name": "marginUsed",
+          "type": "u64"
+        }
+      ]
+    },
+    {
+      "tag": 17,
+      "name": "PlatformFeeCollected",
+      "fields": [
+        {
+          "name": "vault",
+          "type": "pubkey"
+        },
+        {
+          "name": "amount",
+          "type": "u64"
+        },
+        {
+          "name": "accruedLeft",
+          "type": "u64"
+        }
+      ]
+    },
+    {
+      "tag": 18,
+      "name": "PlatformFeeClaimed",
+      "fields": [
+        {
+          "name": "vault",
+          "type": "pubkey"
+        },
+        {
+          "name": "recipient",
+          "type": "pubkey"
+        },
+        {
+          "name": "amount",
+          "type": "u64"
+        }
+      ]
+    }
+  ]
+}
